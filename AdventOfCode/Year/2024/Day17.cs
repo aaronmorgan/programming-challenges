@@ -11,14 +11,14 @@ public class Day17
     public void Day14_Part1_Chronospatial_Computer(string filename, string expectedAnswer)
     {
         var input = InputParser.ReadAllLines("2024/" + filename).ToArray();
-        var (_, output) = RunProgramInput(Part.One, new Machine(input));
+        var output = RunProgramInput(Part.One, new Machine(input));
 
         Assert.Equal(expectedAnswer, string.Join(',', output));
     }
 
     [Theory]
     [InlineData("Day17DevelopmentTesting2.txt", 117_440)]
-    //[InlineData("Day17.txt", 0)]
+    [InlineData("Day17.txt", 0)] //546464564
     public void Day14_Part2_Chronospatial_Computer(string filename, long expectedAnswer)
     {
         string[] input = InputParser.ReadAllLines("2024/" + filename).ToArray();
@@ -27,14 +27,24 @@ public class Day17
         long i = expectedAnswer;
         var machine = new Machine(input, expectedAnswer);
 
+            var b = string.Join(',', machine.Program);
+            
         while (true)
         {
-            var (program, output) = RunProgramInput(Part.Two, machine.SetRegisterA(i));
+            var output = RunProgramInput(Part.Two, machine.SetRegisterA(i));
 
-            var b = string.Join(',', program);
             var a = string.Join(',', output);
 
-            if (i % 100_000_000 == 0) Console.WriteLine($"{i} | {a}");
+            if (a.Length < b.Length)
+            {
+                i++;
+                continue;
+            }
+
+         //   if (i % 100_000 == 0)
+            {
+                Console.WriteLine($"{i} | {a}");
+            }
 
             if (!b.Equals(a))
             {
@@ -49,7 +59,7 @@ public class Day17
         Assert.True(result);
     }
 
-    private static (int[] program, IEnumerable<long> output) RunProgramInput(Part part, Machine input)
+    private static List<long> RunProgramInput(Part part, Machine input)
     {
         List<long> output = [];
 
@@ -62,7 +72,7 @@ public class Day17
             {
                 case 0: // 'adv' performs division
                 {
-                    input.RegisterA = (int)(input.RegisterA / Math.Pow(2, GetComboOperandValue(operand)));
+                    input.RegisterA = (long)(input.RegisterA / Math.Pow(2, GetComboOperandValue(operand)));
                     break;
                 }
                 case 1: // 'bxl' bitwise XOR
@@ -108,21 +118,18 @@ public class Day17
             // Short circuit and bail early if we're not on the right track.
             if (part == Part.Two)
             {
-                var isValid = true;
+                // Check each part of the answer, if they don't match the input program bail.
                 for (var j = 0; j < output.Count; j++)
                 {
                     if (output[j] != input.Program[j])
                     {
-                        isValid = false;
-                        break;
+                        return output;
                     }
                 }
-
-                if (!isValid) return (input.Program, []);
             }
         }
 
-        return (input.Program, output);
+        return output;
 
         long GetComboOperandValue(int operand)
         {

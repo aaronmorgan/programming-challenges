@@ -7,10 +7,10 @@ namespace AdventOfCode.Year._2024;
 public class Day12
 {
     [Theory]
-    [InlineData("Day12DevelopmentTesting1.txt", 140)]
-    [InlineData("Day12DevelopmentTesting2.txt", 1930)]
-    [InlineData("Day12.txt", 1375476)]
-    public void Day12_Garden_Groups(string filename, int expectedAnswer)
+    [InlineData("Day12DevelopmentTesting1.txt", 140, Part.One)]
+    [InlineData("Day12DevelopmentTesting2.txt", 1930, Part.One)]
+    [InlineData("Day12.txt", 1375476, Part.One)]
+    public void Day12_Garden_Groups(string filename, int expectedAnswer, Part part)
     {
         char[,] input = InputParser.ReadAllChars("2024/" + filename);
         int result = 0;
@@ -32,7 +32,6 @@ public class Day12
 
         HashSet<Point> seen = [];
 
-        //var z = input.GetLength(0) * input.GetLength(1);
         while (seen.Count < largeInput.GetLength(0) * largeInput.GetLength(1))
         {
             // Walk the garden logging each plot of every CONNECTED planter we find.
@@ -40,24 +39,35 @@ public class Day12
             {
                 for (var x = 0; x < largeInput.GetLength(1); x++)
                 {
-                    var point = new Point(x, y);
-
-                    if (!seen.Add(point)) continue;
-
-                    // Guard against looking at the margins.
-                    if (largeInput[y, x] == '\0') continue;
-
-                    var letter = largeInput[y, x];
-
-                    // Look all around for connected plots of the same type.
-                    var connectedCells = BreadthFirstSearch.GetConnectedCells(largeInput, point, letter);
-
-                    foreach (var p in connectedCells)
+                    if (part == Part.One)
                     {
-                        seen.Add(p);
-                    }
+                        var point = new Point(x, y);
 
-                    gardenMap.Add(Guid.NewGuid(), (type: letter, points: connectedCells));
+                        if (!seen.Add(point)) continue;
+
+                        // Guard against looking at the margins.
+                        if (largeInput[y, x] == '\0') continue;
+
+                        var letter = largeInput[y, x];
+
+                        // Look all around for connected plots of the same type.
+                        var connectedCells = BreadthFirstSearch.GetConnectedCells(largeInput, point, letter);
+
+                        foreach (var p in connectedCells)
+                        {
+                            seen.Add(p);
+                        }
+
+                        gardenMap.Add(Guid.NewGuid(), (type: letter, points: connectedCells));
+                    }
+                    if  (part == Part.Two)
+                    {
+                    // we need to store the 
+                        var point = new Point(x, y);
+
+                        if (!seen.Add(point)) continue;
+                        
+                    }
                 }
             }
         }

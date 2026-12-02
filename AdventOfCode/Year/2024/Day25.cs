@@ -8,7 +8,7 @@ public class Day25
     [Theory]
     [InlineData("Day25DevelopmentTesting1.txt", 3)]
     [InlineData("Day25.txt", 2900)]
-    public void Day23_Code_Chronicle(string filename, int expectedResult)
+    public void Day25_Code_Chronicle(string filename, int expectedResult)
     {
         string[] lines = InputParser.ReadAllLines("2024/" + filename).ToArray();
 
