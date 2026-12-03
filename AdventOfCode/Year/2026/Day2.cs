@@ -14,7 +14,7 @@ public class Day2
     [InlineData("Day2DevelopmentTesting7.txt", 103, true)]
     [InlineData("Day2.txt", 3960, false)]
     [InlineData("Day2.txt", 6445, true)]
-    public void Day1_Part1_Fulminating_Farmland(string filename, int expectedAnswerPart1, bool isPart2)
+    public void Day2_Part1_and_Part2_Fulminating_Farmland(string filename, int expectedAnswerPart1, bool isPart2)
     {
         char[] waypointArray = ['r', 'o', 'y', 'g', 'b', 'v'];
 
