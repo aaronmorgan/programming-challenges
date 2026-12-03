@@ -5,19 +5,28 @@ namespace AdventOfCode.Year._2026;
 public class Day2
 {
     [Theory]
-    [InlineData("Day2DevelopmentTesting1.txt", 16)]
-    [InlineData("Day2DevelopmentTesting2.txt", 11)]
-    [InlineData("Day2DevelopmentTesting3.txt", 30)]
-    [InlineData("Day2DevelopmentTesting4.txt", 35)]
-    [InlineData("Day2.txt", 3960)]
-    public void Day1_Part1_Fulminating_Farmland(string filename, int expectedAnswerPart1)
+    [InlineData("Day2DevelopmentTesting1.txt", 16, false)]
+    [InlineData("Day2DevelopmentTesting2.txt", 11, false)]
+    [InlineData("Day2DevelopmentTesting3.txt", 30, false)]
+    [InlineData("Day2DevelopmentTesting4.txt", 35, false)]
+    [InlineData("Day2DevelopmentTesting5.txt", 32, true)]
+    [InlineData("Day2DevelopmentTesting6.txt", 55, true)]
+    [InlineData("Day2DevelopmentTesting7.txt", 103, true)]
+    [InlineData("Day2.txt", 3960, false)]
+    [InlineData("Day2.txt", 6445, true)]
+    public void Day1_Part1_Fulminating_Farmland(string filename, int expectedAnswerPart1, bool isPart2)
     {
         char[] waypointArray = ['r', 'o', 'y', 'g', 'b', 'v'];
 
         var program = InputParser.ReadAllText("2026/" + filename);
 
+        if (isPart2)
+        {
+            program = SortProgram(program);
+        }
+
         int j;
-        var r = GetWaypointDistance('r', program[0]);
+        var result = GetWaypointDistance('r', program[0]);
 
         for (j = 0; j < program.Length - 1; j++)
         {
@@ -25,10 +34,10 @@ public class Day2
 
             var a = GetWaypointDistance(waypoint, program[j + 1]);
 
-            r += a;
+            result += a;
         }
 
-        Assert.Equal(expectedAnswerPart1, r);
+        Assert.Equal(expectedAnswerPart1, result);
 
         return;
 
@@ -53,6 +62,25 @@ public class Day2
             }
 
             return 0;
+        }
+
+        string SortProgram(string input)
+        {
+            var tmpInput = input
+                .Replace("r", "6 ")
+                .Replace("o", "1 ")
+                .Replace("y", "2 ")
+                .Replace("g", "3 ")
+                .Replace("b", "4 ")
+                .Replace("v", "5 ").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            return string.Concat(tmpInput.Order().Reverse())
+                .Replace("6", "r")
+                .Replace("1", "o")
+                .Replace("2", "y")
+                .Replace("3", "g")
+                .Replace("4", "b")
+                .Replace("5", "v");
         }
     }
 }
