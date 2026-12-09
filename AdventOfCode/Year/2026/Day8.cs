@@ -16,7 +16,7 @@ public class Day8
         var tmpSeed = input;
         var index = 0;
 
-        for (var i = 1; i < passwordStart + passwordLength; i++)
+        for (var i = 1; tmpSeed.Length < passwordStart + passwordLength; i++)
         {
             tmpSeed += new String(tmpSeed.Substring(index, i).Reverse().ToArray());
             index++;
