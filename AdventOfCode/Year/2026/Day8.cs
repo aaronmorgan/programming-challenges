@@ -9,7 +9,7 @@ public class Day8
     [Theory]
     [InlineData("Day8DevelopmentTesting1.txt", 60, 8, "dceacbed")]
     [InlineData("Day8.txt", 1457, 16, "kpsjpdjmkpdqvmkp")]
-    public void Day3_Part1_Foggy_Forest(string filename, int passwordStart, int passwordLength, string expectedAnswer)
+    public void Day8_Part1_Word_Pass(string filename, int passwordStart, int passwordLength, string expectedAnswer)
     {
         var input = InputParser.ReadAllText($"{Year}/{filename}");
 
