@@ -4,8 +4,6 @@ namespace AdventOfCode.Year._2026;
 
 public class Day7
 {
-    private const int Year = 2026;
-
     [Theory]
     [InlineData("Day7DevelopmentTesting1.txt", 10185, 13797)]
     [InlineData("Day7.txt", 10473, 16877)]
@@ -13,7 +11,7 @@ public class Day7
     {
         Dictionary<string, string> instructions = [];
 
-        foreach (var line in InputParser.ReadAllLines($"{Year}/{filename}"))
+        foreach (var line in InputParser.ReadAllLines($"2026/{filename}"))
         {
             var index = line.IndexOf(' ');
 

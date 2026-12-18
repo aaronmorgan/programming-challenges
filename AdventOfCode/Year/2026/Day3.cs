@@ -1,16 +1,9 @@
 ﻿using Common.Utilities;
-using Xunit.Abstractions;
 
 namespace AdventOfCode.Year._2026;
 
 public class Day3
 {
-    private readonly ITestOutputHelper _out;
-
-    public Day3(ITestOutputHelper output) => _out = output;
-
-    private const int Year = 2026;
-
     [Theory]
     [InlineData("Day3DevelopmentTesting1.txt", 1)]
     [InlineData("Day3DevelopmentTesting2.txt", 1)]
@@ -25,7 +18,7 @@ public class Day3
     [InlineData("Day3.txt", 374)]
     public void Day3_Part1_Foggy_Forest(string filename, int expectedAnswer)
     {
-        var input = InputParser.ReadAllChars($"{Year}/{filename}");
+        var input = InputParser.ReadAllChars($"2026/{filename}");
         var result = 0;
         var rowCount = input.GetLength(0);
         var colCount = input.GetLength(1);
@@ -70,7 +63,7 @@ public class Day3
     [InlineData("Day3.txt", 1920)]
     public void Day3_Part2_Foggy_Forest(string filename, int expectedAnswer)
     {
-        var input = InputParser.ReadAllChars($"{Year}/{filename}");
+        var input = InputParser.ReadAllChars($"2026/{filename}");
         var result = 0;
         var rowCount = input.GetLength(0);
         var colCount = input.GetLength(1);
@@ -119,8 +112,6 @@ public class Day3
 
                     if (targets.All(p => p is { r: >= 0, c: >= 0 } && p.r < rowCount && p.c < colCount && input[p.r, p.c] == '#'))
                     {
-                        //_out.WriteLine(string.Join(", ", targets));
-
                         result++;
                     }
                 }

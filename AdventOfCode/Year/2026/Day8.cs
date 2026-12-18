@@ -4,14 +4,12 @@ namespace AdventOfCode.Year._2026;
 
 public class Day8
 {
-    private const int Year = 2026;
-
     [Theory]
     [InlineData("Day8DevelopmentTesting1.txt", 60, 8, "dceacbed")]
     [InlineData("Day8.txt", 1457, 16, "kpsjpdjmkpdqvmkp")]
     public void Day8_Part1_Word_Pass(string filename, int passwordStart, int passwordLength, string expectedAnswer)
     {
-        var input = InputParser.ReadAllText($"{Year}/{filename}");
+        var input = InputParser.ReadAllText($"2026/{filename}");
 
         var tmpSeed = input;
         var index = 0;

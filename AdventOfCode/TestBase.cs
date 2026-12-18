@@ -2,12 +2,7 @@
 
 namespace AdventOfCode;
 
-public class TestBase
+public abstract class TestBase(ITestOutputHelper testOutputHelper)
 {
-    protected readonly ITestOutputHelper output;
-
-    public TestBase(ITestOutputHelper testOutputHelper)
-    {
-        output = testOutputHelper;
-    }
+    protected readonly ITestOutputHelper OutputHelper = testOutputHelper;
 }

@@ -4,16 +4,14 @@ namespace AdventOfCode.Year._2026;
 
 public class Day11
 {
-    private const int Year = 2026;
-
     [Theory]
     [InlineData("Day11DevelopmentTesting1.txt", 2026, 3545)]
-    [InlineData("Day11.txt", 2026, 0)]
+    [InlineData("Day11.txt", 2026, 11308179)]
     public void Day11_Part1_Sprawling_Warehouse(string filename, int startValue, int expectedAnswer)
     {
         long result = startValue;
 
-        foreach (var line in InputParser.ReadAllLines($"{Year}/{filename}"))
+        foreach (var line in InputParser.ReadAllLines($"2026/{filename}"))
         {
             var instructionElements = line.Split(' ');
 
